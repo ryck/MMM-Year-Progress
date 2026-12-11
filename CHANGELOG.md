@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.1] - 2026-12-11
+
+### Fixed
+
+- The solid-colour fallback for browsers without `color-mix()` didn't apply (a declaration using `var()` can't fall back), so modern bars stayed transparent there. The `color-mix()` backgrounds are now inside an `@supports` check.
+- An empty or POSIX-style `locale` (e.g. `""`, `"en_GB"`) made the month label throw; it now falls back to `language`.
+
 ## [2.4.0] - 2026-12-11
 
 ### Added
@@ -50,6 +57,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `trackers` option to choose which of year, month and week to show ([#4](https://github.com/ryck/MMM-Year-Progress/issues/4)).
 
+[2.4.1]: https://github.com/ryck/MMM-Year-Progress/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/ryck/MMM-Year-Progress/compare/v2.3.1...v2.4.0
 [2.3.1]: https://github.com/ryck/MMM-Year-Progress/compare/40549fe...v2.3.1
 [2.3.0]: https://github.com/ryck/MMM-Year-Progress/commit/40549fe
