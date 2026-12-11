@@ -51,7 +51,8 @@ The entry in `config.js` can include the following options:
 | ---------------- | ------------------------------------------------------------------------------------------------- |
 | `accent`         | Hex/RGB/CSS color used for the progress bars.<br><br>**Type:** `string`<br>**Default:** `#999` |
 | `trackers`       | Space-separated list choosing which trackers to show (`year`, `month`, `week`). Separate each tracker with a single space, not commas.<br><br>**Type:** `string`<br>**Default:** `"year month week"` |
-| `modern`         | Use the modern CSS-based progress bars (`true`) or fall back to ASCII blocks for legacy browsers (`false`).<br><br>**Type:** `boolean`<br>**Default:** `false` |
+| `modern`         | Use the modern CSS-based progress bars (`true`) or fall back to ASCII blocks for legacy browsers (`false`). Browsers without `color-mix()` support show the modern bars in a solid accent color.<br><br>**Type:** `boolean`<br>**Default:** `false` |
+| `labels`         | Show a label under each bar, right-aligned: the year (`2026`), the month name (in your MagicMirror² language) and the ISO week (`Week 50`).<br><br>**Type:** `boolean`<br>**Default:** `true` |
 | `updateInterval` | How often the progress bars are redrawn (milliseconds).<br><br>**Type:** `integer`<br>**Default:** `60 * 1000` (1 minute)  |
 
 Here is an example of an entry in `config.js`
@@ -65,6 +66,7 @@ Here is an example of an entry in `config.js`
 		accent: '#61e9f3ff',
 		trackers: 'year week', // note the space-separated values
 		modern: true, // set false for ASCII bars (better legacy compatibility)
+		labels: true, // year / month / week label under each bar
 		updateInterval: 60 * 60 * 1000,
 	}
 },

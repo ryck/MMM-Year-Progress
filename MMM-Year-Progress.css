@@ -22,6 +22,27 @@
 	letter-spacing: 1px;
 }
 
+.data.numbers,
+.data.percent {
+	vertical-align: top;
+}
+
+.bar-wrap {
+	display: inline-block;
+}
+
+.data.bar.modern .bar-wrap {
+	display: block;
+}
+
+.progress-label {
+	text-align: right;
+	font-family: "Roboto Condensed", "Roboto", sans-serif;
+	letter-spacing: normal;
+	line-height: 1;
+	padding-top: 2px;
+}
+
 .numbers {
 	text-align: right;
 	padding-right: 0.5rem;
@@ -39,6 +60,7 @@
 	min-width: 140px;
 	height: 16px;
 	border-radius: 0;
+	background: #111; /* fallback for browsers without color-mix() */
 	background: color-mix(
 		in srgb,
 		var(--mmm-year-progress-accent, #999) 15%,
@@ -52,6 +74,7 @@
 	left: 0;
 	top: 0;
 	bottom: 0;
+	background: var(--mmm-year-progress-accent, #999); /* fallback for browsers without color-mix() */
 	background: linear-gradient(
 		90deg,
 		color-mix(in srgb, var(--mmm-year-progress-accent, #999) 35%, #fff) 0%,
