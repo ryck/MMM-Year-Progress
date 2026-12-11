@@ -9,6 +9,7 @@ Module.register("MMM-Year-Progress", {
 		updateInterval: 60 * 1 * 1000, // Every minute
 		trackers: "year month week",
 		modern: false,
+		labels: true,
 	},
 	start() {
 		this.updateTimer = null;
@@ -35,6 +36,15 @@ Module.register("MMM-Year-Progress", {
 
 	getStyles() {
 		return ["MMM-Year-Progress.css"];
+	},
+
+	getTranslations() {
+		return {
+			en: "translations/en.json",
+			es: "translations/es.json",
+			de: "translations/de.json",
+			fr: "translations/fr.json",
+		};
 	},
 	//Define header for module.
 	getHeader() {
@@ -70,27 +80,44 @@ Module.register("MMM-Year-Progress", {
 		const daysInYear = Math.round((new Date(year + 1, 0, 1) - startOfYear) / msPerDay);
 		const daysInMonth = new Date(year, month + 1, 0).getDate();
 		const weekLength = 7;
+		const locale = config.locale ?? config.language;
+		const monthName = today.toLocaleString(locale, { month: "long" });
 		const trackerData = {
 			year: {
 				type: "year",
 				current: dayOfYear,
 				total: daysInYear,
+				label: String(year),
 			},
 			month: {
 				type: "month",
 				current: today.getDate(),
 				total: daysInMonth,
+				label: monthName.charAt(0).toLocaleUpperCase(locale) + monthName.slice(1),
 			},
 			week: {
 				type: "week",
 				current: today.getDay() || 7, // ISO weekday: Monday = 1, Sunday = 7
 				total: weekLength,
+				label: this.translate("WEEK", { week: this.getISOWeek(today) }),
 			},
 		};
 
 		return this.getEnabledTrackers()
 			.map((type) => trackerData[type])
 			.filter(Boolean);
+	},
+
+	/**
+	 * ISO 8601 week number (weeks start on Monday, week 1 contains the first Thursday)
+	 * @param {Date} date - Local date
+	 * @returns {number} Week number (1-53)
+	 */
+	getISOWeek(date) {
+		const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+		d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+		const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+		return Math.ceil(((d - yearStart) / (24 * 60 * 60 * 1000) + 1) / 7);
 	},
 
 	getEnabledTrackers() {
@@ -120,7 +147,7 @@ Module.register("MMM-Year-Progress", {
 		const row = document.createElement("tr");
 		const percent = this.calculatePercent(data.current, data.total);
 		const barClass = this.config.modern ? "modern" : "classic";
-		const barContent = this.renderBar(percent, data.type);
+		const barContent = this.renderBarWithLabel(percent, data);
 
 		row.appendChild(
 			this.buildCell(
@@ -145,6 +172,23 @@ Module.register("MMM-Year-Progress", {
 			cell.textContent = value;
 		}
 		return cell;
+	},
+
+	renderBarWithLabel(percent, data) {
+		const bar = this.renderBar(percent, data.type);
+		if (!this.config.labels) {
+			return bar;
+		}
+		// The wrapper shrinks to the bar's width, so the right-aligned label ends where the bar ends
+		const wrapper = document.createElement("div");
+		wrapper.className = "bar-wrap";
+		const barLine = document.createElement("div");
+		barLine.append(bar);
+		const label = document.createElement("div");
+		label.className = "progress-label xsmall dimmed";
+		label.textContent = data.label;
+		wrapper.append(barLine, label);
+		return wrapper;
 	},
 
 	renderBar(percent, type) {

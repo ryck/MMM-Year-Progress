@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.4.0] - 2026-12-11
+
+### Added
+
+- `labels` option (default `true`): a label under each bar, right-aligned to the bar's end, showing the year, the localized month name and the ISO week number (`Week 50`). Translations: English, Spanish, German, French.
+
+### Fixed
+
+- Modern bars now fall back to a solid accent color in browsers without `color-mix()` support instead of disappearing.
+
+### Changed
+
+- Screenshots updated.
+
 ## [2.3.1] - 2026-12-11
 
 ### Changed
@@ -36,6 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `trackers` option to choose which of year, month and week to show ([#4](https://github.com/ryck/MMM-Year-Progress/issues/4)).
 
+[2.4.0]: https://github.com/ryck/MMM-Year-Progress/compare/v2.3.1...v2.4.0
 [2.3.1]: https://github.com/ryck/MMM-Year-Progress/compare/40549fe...v2.3.1
 [2.3.0]: https://github.com/ryck/MMM-Year-Progress/commit/40549fe
 [2.2.0]: https://github.com/ryck/MMM-Year-Progress/commit/e9fc7da
