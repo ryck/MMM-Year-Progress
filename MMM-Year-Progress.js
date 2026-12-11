@@ -1,5 +1,4 @@
-/* Magic Mirror Module: MMM-Year-Progress
- * Version: 1.0.0
+/* MagicMirror² Module: MMM-Year-Progress
  *
  * By Ricardo Gonzalez https://github.com/ryck/MMM-Year-Progress
  * MIT Licensed.
@@ -8,7 +7,6 @@ Module.register("MMM-Year-Progress", {
 	defaults: {
 		accent: "#999",
 		updateInterval: 60 * 1 * 1000, // Every minute
-		debug: false,
 		trackers: "year month week",
 		modern: false,
 	},
@@ -25,12 +23,18 @@ Module.register("MMM-Year-Progress", {
 		}
 		this.updateTimer = setInterval(() => this.updateDom(), interval);
 	},
+	suspend() {
+		clearInterval(this.updateTimer);
+		this.updateTimer = null;
+	},
+
+	resume() {
+		this.updateDom();
+		this.scheduleDomUpdate();
+	},
+
 	getStyles() {
 		return ["MMM-Year-Progress.css"];
-	},
-	// Define required scripts.
-	getScripts() {
-		return ["moment.js"];
 	},
 	//Define header for module.
 	getHeader() {
@@ -55,24 +59,31 @@ Module.register("MMM-Year-Progress", {
 	},
 
 	collectProgressData() {
-		const today = moment();
-		const daysInYear = moment([today.year(), 0, 1]).isLeapYear() ? 366 : 365;
-		const daysInMonth = today.daysInMonth();
+		const today = new Date();
+		const year = today.getFullYear();
+		const month = today.getMonth();
+		const msPerDay = 24 * 60 * 60 * 1000;
+		const startOfYear = new Date(year, 0, 1);
+		// Math.round absorbs the ±1h DST shift between local midnights
+		const dayOfYear =
+			Math.round((new Date(year, month, today.getDate()) - startOfYear) / msPerDay) + 1;
+		const daysInYear = Math.round((new Date(year + 1, 0, 1) - startOfYear) / msPerDay);
+		const daysInMonth = new Date(year, month + 1, 0).getDate();
 		const weekLength = 7;
 		const trackerData = {
 			year: {
 				type: "year",
-				current: today.dayOfYear(),
+				current: dayOfYear,
 				total: daysInYear,
 			},
 			month: {
 				type: "month",
-				current: today.date(),
+				current: today.getDate(),
 				total: daysInMonth,
 			},
 			week: {
 				type: "week",
-				current: today.isoWeekday(),
+				current: today.getDay() || 7, // ISO weekday: Monday = 1, Sunday = 7
 				total: weekLength,
 			},
 		};
@@ -86,7 +97,7 @@ Module.register("MMM-Year-Progress", {
 		const defaults = ["year", "month", "week"];
 		const configured =
 			this.config.trackers ?? this.defaults.trackers ?? defaults;
-		let tokens = [];
+		let tokens;
 		if (Array.isArray(configured)) {
 			tokens = configured;
 		} else if (typeof configured === "string") {
