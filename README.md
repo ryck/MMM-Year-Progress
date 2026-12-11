@@ -1,8 +1,8 @@
 # MMM-Year-Progress
 
-This a module for the [MagicMirror](https://github.com/MichMich/MagicMirror).
+This is a module for [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror).
 
-This module tracks the progress of the year / month.
+This module tracks the progress of the year / month / week.
 
 ## Inspiration
 
@@ -29,10 +29,18 @@ This module tracks the progress of the year / month.
 | :------------- | :--------------- |
 | _green accent_ | _purple accent_ |
 
-## Installation`
+## Installation
 
 ```bash
-git clone https://github.com/ryck/MMM-Year-Progress.git && cd MMM-Year-Progress && npm install && cd ..
+cd ~/MagicMirror/modules
+git clone https://github.com/ryck/MMM-Year-Progress
+```
+
+## Update
+
+```bash
+cd ~/MagicMirror/modules/MMM-Year-Progress
+git pull
 ```
 
 ## Config
@@ -44,12 +52,11 @@ The entry in `config.js` can include the following options:
 | `accent`         | Hex/RGB/CSS color used for the progress bars.<br><br>**Type:** `string`<br>**Default:** `#999` |
 | `trackers`       | Space-separated list choosing which trackers to show (`year`, `month`, `week`). Separate each tracker with a single space, not commas.<br><br>**Type:** `string`<br>**Default:** `"year month week"` |
 | `modern`         | Use the modern CSS-based progress bars (`true`) or fall back to ASCII blocks for legacy browsers (`false`).<br><br>**Type:** `boolean`<br>**Default:** `false` |
-| `updateInterval` | How often the arrival information is updated.<br><br>**Type:** `integer`<br>**Default:** `1 min`  |
-| `debug`          | Show debug information. <br><br> **Possible values:** `true` or `false` <br> **Default:** `false` |
+| `updateInterval` | How often the progress bars are redrawn (milliseconds).<br><br>**Type:** `integer`<br>**Default:** `60 * 1000` (1 minute)  |
 
 Here is an example of an entry in `config.js`
 
-```
+```js
 {
 	module: 'MMM-Year-Progress',
 	position: 'bottom_left',
@@ -59,16 +66,14 @@ Here is an example of an entry in `config.js`
 		trackers: 'year week', // note the space-separated values
 		modern: true, // set false for ASCII bars (better legacy compatibility)
 		updateInterval: 60 * 60 * 1000,
-		debug: false,
 	}
 },
 ```
 
 ## Dependencies
 
-- moment.js (provided by MagicMirror)
 - Time itself
 
 ## Thanks To...
 
-- [Michael Teeuw](https://github.com/MichMich) for the [MagicMirror2](https://github.com/MichMich/MagicMirror/) framework that made this module possible.
+- [Michael Teeuw](https://github.com/MichMich) for the [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror/) framework that made this module possible.
