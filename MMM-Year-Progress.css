@@ -60,12 +60,7 @@
 	min-width: 140px;
 	height: 16px;
 	border-radius: 0;
-	background: #111; /* fallback for browsers without color-mix() */
-	background: color-mix(
-		in srgb,
-		var(--mmm-year-progress-accent, #999) 15%,
-		#000
-	);
+	background: #111; /* fallback for browsers without color-mix(), see @supports below */
 	overflow: hidden;
 }
 
@@ -74,13 +69,28 @@
 	left: 0;
 	top: 0;
 	bottom: 0;
-	background: var(--mmm-year-progress-accent, #999); /* fallback for browsers without color-mix() */
-	background: linear-gradient(
-		90deg,
-		color-mix(in srgb, var(--mmm-year-progress-accent, #999) 35%, #fff) 0%,
-		var(--mmm-year-progress-accent, #999) 60%,
-		color-mix(in srgb, var(--mmm-year-progress-accent, #999) 80%, #000) 100%
-	);
+	background: var(--mmm-year-progress-accent, #999); /* fallback, see @supports below */
 	overflow: hidden;
 	transition: width 250ms ease-out;
+}
+
+/* A declaration using var() can't fall back at parse time, so the color-mix() backgrounds
+   only apply where the browser supports color-mix() (checked without var()) */
+@supports (background: color-mix(in srgb, #000, #fff)) {
+	.progress-track {
+		background: color-mix(
+			in srgb,
+			var(--mmm-year-progress-accent, #999) 15%,
+			#000
+		);
+	}
+
+	.progress-fill {
+		background: linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--mmm-year-progress-accent, #999) 35%, #fff) 0%,
+			var(--mmm-year-progress-accent, #999) 60%,
+			color-mix(in srgb, var(--mmm-year-progress-accent, #999) 80%, #000) 100%
+		);
+	}
 }

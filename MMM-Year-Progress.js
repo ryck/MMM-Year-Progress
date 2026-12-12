@@ -80,7 +80,7 @@ Module.register("MMM-Year-Progress", {
 		const daysInYear = Math.round((new Date(year + 1, 0, 1) - startOfYear) / msPerDay);
 		const daysInMonth = new Date(year, month + 1, 0).getDate();
 		const weekLength = 7;
-		const locale = config.locale ?? config.language;
+		const locale = this.getLocale();
 		const monthName = today.toLocaleString(locale, { month: "long" });
 		const trackerData = {
 			year: {
@@ -106,6 +106,25 @@ Module.register("MMM-Year-Progress", {
 		return this.getEnabledTrackers()
 			.map((type) => trackerData[type])
 			.filter(Boolean);
+	},
+
+	/**
+	 * MagicMirror² leaves `locale` free-form: skip empty or invalid values (e.g. "", "en_GB")
+	 * instead of letting Intl throw a RangeError
+	 * @returns {string|undefined} A locale Intl accepts, or undefined for the system default
+	 */
+	getLocale() {
+		for (const candidate of [config.locale, config.language]) {
+			const locale = String(candidate ?? "").replace(/_/g, "-");
+			try {
+				if (locale && Intl.DateTimeFormat.supportedLocalesOf(locale).length) {
+					return locale;
+				}
+			} catch {
+				// invalid tag, try the next candidate
+			}
+		}
+		return undefined;
 	},
 
 	/**
